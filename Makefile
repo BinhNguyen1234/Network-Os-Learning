@@ -1,5 +1,5 @@
 CC       := cc
-CFLAGS   := -std=c11 -Wall -Wextra -g -Isrc
+CFLAGS   := -std=c11 -Wall -Wextra -g -Iinclude -Ithird_party
 BUILDDIR := build/make
 TARGET   := $(BUILDDIR)/ComputerNetwork
 
@@ -13,10 +13,10 @@ all: $(TARGET)
 $(TARGET): $(OBJ)
 	$(CC) -o $(TARGET) $(OBJ)
 
-$(BUILDDIR)/main.o: src/main.c src/greet.h | $(BUILDDIR)
+$(BUILDDIR)/main.o: src/main.c include/greet.h third_party/mini_log.h | $(BUILDDIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(BUILDDIR)/greet.o: src/greet.c src/greet.h | $(BUILDDIR)
+$(BUILDDIR)/greet.o: src/greet.c include/greet.h | $(BUILDDIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILDDIR):
