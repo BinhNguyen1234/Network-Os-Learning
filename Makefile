@@ -1,17 +1,29 @@
-CC      := cc
-CFLAGS  := -std=c11 -Wall -Wextra -g
-SRC     := src/main.c
-TARGET  := ComputerNetwork
+CC       := cc
+CFLAGS   := -std=c11 -Wall -Wextra -g -Isrc
+BUILDDIR := build/make
+TARGET   := $(BUILDDIR)/ComputerNetwork
+
+SRC := src/main.c src/greet.c
+OBJ := $(patsubst src/%.c,$(BUILDDIR)/%.o,$(SRC))
 
 .PHONY: all run clean
 
 all: $(TARGET)
 
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+$(TARGET): $(OBJ)
+	$(CC) -o $(TARGET) $(OBJ)
+
+$(BUILDDIR)/main.o: src/main.c src/greet.h | $(BUILDDIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILDDIR)/greet.o: src/greet.c src/greet.h | $(BUILDDIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILDDIR):
+	mkdir -p $(BUILDDIR)
 
 run: all
 	./$(TARGET)
 
 clean:
-	rm -f $(TARGET)
+	rm -rf $(BUILDDIR)

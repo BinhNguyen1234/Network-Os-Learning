@@ -1,7 +1,7 @@
-#include <stdio.h>
+#include "greet.h"
 
 int main(void)
 {
-    printf("Hello, World!\n");
+    greet("World");
     return 0;
 }

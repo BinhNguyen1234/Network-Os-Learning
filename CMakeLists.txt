@@ -4,4 +4,4 @@ project(ComputerNetwork C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-add_executable(ComputerNetwork src/main.c)
+add_executable(ComputerNetwork src/main.c src/greet.c)
