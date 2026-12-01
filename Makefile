@@ -13,7 +13,7 @@ all: $(TARGET)
 $(TARGET): $(OBJ)
 	$(CC) -o $(TARGET) $(OBJ)
 
-$(BUILDDIR)/main.o: src/main.c include/greet.h third_party/mini_log.h | $(BUILDDIR)
+$(BUILDDIR)/main.o: src/main.c third_party/mini_log.h | $(BUILDDIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILDDIR)/greet.o: src/greet.c include/greet.h | $(BUILDDIR)
